@@ -55,7 +55,7 @@ h1{margin:0;font-size:22px;font-weight:700}
   <div class="hero"><div class="art" id="heroArt"></div><div class="shade"></div>
     <div class="txt"><div class="lbl">Current map</div><div class="big" id="cur">--</div></div></div>
   <div class="next"><div class="t">Next map: <b id="nxt">--</b>, in: <b id="mins">--</b></div><div class="cd" id="cd">--:--</div><div class="bar"><i id="fill"></i></div></div>
-  <div class="warn" id="warn">Last minute! If you queue now, the game might put you in the next map: <b id="warnMap">--</b>.</div>
+  <div class="warn" id="warn">Switching soon! If you queue now, the game might put you in the next map: <b id="warnMap">--</b>.</div>
   <div class="strip" id="strip"></div>
 </div>
 <script>
@@ -75,9 +75,10 @@ const MAPS = [
   {n:"Bernal", a:"#d9693f", b:"#2a1209"},
   {n:"Las Vegas Stadium", a:"#c23cff", b:"#150a2a"}
 ];
-// Best fit: 6 min per map (sightings were taken at queue time, about 1.75 min before the match). Monaco live about 12:49:15 Tunisia time (UTC+1) = 11:49:15 UTC.
-// Game update shifted the rotation one map forward: idx 0 -> 1 (app showed Starlight Hollow while the game was on SYS$HORIZON).
-const DEFAULT = { anchor: Date.UTC(2026,10,26,11,49,15), idx: 1, min: 6 };
+// Fitted to 8 queue sightings taken after the game update (Dec 2026): 8 min per map, same order.
+// Queue times were taken as ~1.75 min before the match (~0.25 min when a game was found immediately).
+// Anchor: Monaco starts 14:19:30 Tunisia time (UTC+1) = 13:19:30 UTC, give or take about 1.75 min.
+const DEFAULT = { anchor: Date.UTC(2026,11,25,13,19,30), idx: 0, min: 8 };
 const S = DEFAULT;
 const $ = id => document.getElementById(id);
 
@@ -107,7 +108,7 @@ function tick(){
   $("cd").textContent = String(Math.floor(s / 60)).padStart(2,"0") + ":" + String(s % 60).padStart(2,"0");
   $("fill").style.width = (100 - rem / ms * 100) + "%";
   $("warnMap").textContent = MAPS[nxt].n;
-  $("warn").classList.toggle("on", rem <= 60000);
+  $("warn").classList.toggle("on", rem <= 120000);
   if (cur !== lastCur) {
     lastCur = cur;
     $("heroArt").replaceChildren(art(MAPS[cur]));
